@@ -1,5 +1,6 @@
 // ==========================================================================
-// Main Application Logic - CN_ANALYTICS UI Controller
+// Main Application Logic - CN_AI Portfolio Controller
+// Target Positioning: AI/ML Engineer Intern | Data Science Intern | AI Developer
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,22 +9,21 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavbar();
     initMobileMenu();
     initMouseGlow();
+    initProjectFilters();
     initDashboardSim();
-    initSkillsTabs();
-    initProjectAccordions();
     initEmailClipboard();
     initContactForm();
     initBackToTop();
 });
 
 // ==========================================================================
-// 1. Dynamic Typing Effect (Hero Section Loops)
+// 1. Dynamic Typing Effect (Hero Section Roles)
 // ==========================================================================
 function initTypingEffect() {
     const roles = [
-        "Aspiring Data Analyst",
-        "Machine Learning Engineer Intern",
-        "Data-Driven Solutions Builder"
+        "AI/ML Engineer Intern",
+        "Data Science Intern",
+        "AI Developer"
     ];
     
     const el = document.querySelector('.typed-text');
@@ -40,7 +40,7 @@ function initTypingEffect() {
         if (isDeleting) {
             el.innerHTML = currentRole.substring(0, charIdx - 1);
             charIdx--;
-            typingSpeed = 40; // delete faster
+            typingSpeed = 40;
         } else {
             el.innerHTML = currentRole.substring(0, charIdx + 1);
             charIdx++;
@@ -53,13 +53,13 @@ function initTypingEffect() {
         } else if (isDeleting && charIdx === 0) {
             isDeleting = false;
             roleIdx = (roleIdx + 1) % roles.length;
-            typingSpeed = 500; // Brief pause before typing next
+            typingSpeed = 400; // Pause before next role
         }
 
         setTimeout(type, typingSpeed);
     }
     
-    setTimeout(type, 1000);
+    setTimeout(type, 800);
 }
 
 // ==========================================================================
@@ -76,17 +76,9 @@ function initScrollReveal() {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
                 
-                // Trigger stats count up once visible
-                if (entry.target.classList.contains('stats-grid') || entry.target.querySelector('.stat-num')) {
-                    if (!statsAnimated) {
-                        animateNumbers(statNums);
-                        statsAnimated = true;
-                    }
-                }
-                
-                // Trigger skill bar animations if skill card is visible
-                if (entry.target.classList.contains('skills-pane') || entry.target.querySelector('.skill-fill')) {
-                    animateActiveSkillBars(entry.target);
+                if (!statsAnimated && (entry.target.classList.contains('project-impact') || entry.target.querySelector('.stat-num'))) {
+                    animateNumbers(statNums);
+                    statsAnimated = true;
                 }
             }
         });
@@ -97,40 +89,30 @@ function initScrollReveal() {
     });
 }
 
-// Helper to animate progress bars in a pane
-function animateActiveSkillBars(container) {
-    const fills = container.querySelectorAll('.skill-fill');
-    fills.forEach(fill => {
-        fill.style.width = fill.getAttribute('data-width');
-    });
-}
-
-// ==========================================================================
-// 3. Number Counter Animation
-// ==========================================================================
+// Helper to animate count-up metrics
 function animateNumbers(elements) {
     elements.forEach(el => {
         const target = +el.getAttribute('data-target');
         if (isNaN(target)) return;
         
-        const duration = 1800; // ms
+        const duration = 1800;
         const stepTime = Math.abs(Math.floor(duration / target));
         let current = 0;
         
         const timer = setInterval(() => {
-            current += Math.ceil(target / 40); // larger increments for faster scroll feel
+            current += Math.ceil(target / 40);
             if (current >= target) {
-                el.innerText = target;
+                el.innerText = target.toLocaleString();
                 clearInterval(timer);
             } else {
-                el.innerText = current;
+                el.innerText = current.toLocaleString();
             }
         }, Math.max(stepTime, 20));
     });
 }
 
 // ==========================================================================
-// 4. Navbar Sticky Handling & Active Link Highlighting
+// 3. Navbar Sticky Handling & Active Link Highlighting
 // ==========================================================================
 function initNavbar() {
     const navbar = document.getElementById('navbar');
@@ -140,18 +122,16 @@ function initNavbar() {
     if (!navbar) return;
 
     window.addEventListener('scroll', () => {
-        // Sticky layout scroll shifts
         if (window.scrollY > 40) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
         
-        // Dynamic anchor highlighting
         let current = '';
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
-            if (window.scrollY >= sectionTop - 200) {
+            if (window.scrollY >= sectionTop - 220) {
                 current = section.getAttribute('id');
             }
         });
@@ -166,7 +146,7 @@ function initNavbar() {
 }
 
 // ==========================================================================
-// 5. Mobile Hamburger Navigation
+// 4. Mobile Hamburger Navigation
 // ==========================================================================
 function initMobileMenu() {
     const hamburger = document.getElementById('hamburger');
@@ -184,7 +164,6 @@ function initMobileMenu() {
         }
     });
 
-    // Close menu upon item selection
     navLinks.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
             navLinks.classList.remove('active');
@@ -194,7 +173,7 @@ function initMobileMenu() {
 }
 
 // ==========================================================================
-// 6. Interactive Card Mouse Hover Lighting Effects
+// 5. Interactive Card Mouse Hover Lighting Effects
 // ==========================================================================
 function initMouseGlow() {
     const cards = document.querySelectorAll('.glass-card');
@@ -212,87 +191,75 @@ function initMouseGlow() {
 }
 
 // ==========================================================================
-// 7. Interactive Skills Tab Switcher
+// 6. Interactive Project Category Filtering System
 // ==========================================================================
-function initSkillsTabs() {
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const panes = document.querySelectorAll('.skills-pane');
+function initProjectFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.filter-item');
     
-    if (!tabBtns.length || !panes.length) return;
+    if (!filterBtns.length || !projectItems.length) return;
     
-    tabBtns.forEach(btn => {
+    filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            // Deactivate all
-            tabBtns.forEach(b => b.classList.remove('active'));
-            panes.forEach(p => p.classList.remove('active'));
-            
-            // Activate target
+            filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            const targetPane = document.getElementById(btn.getAttribute('data-tab'));
-            if (targetPane) {
-                targetPane.classList.add('active');
-                // Trigger bar filling
-                animateActiveSkillBars(targetPane);
-            }
+            
+            const filterVal = btn.getAttribute('data-filter');
+            
+            projectItems.forEach(item => {
+                const categories = item.getAttribute('data-category') || '';
+                
+                if (filterVal === 'all' || categories.includes(filterVal)) {
+                    item.style.display = 'flex';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 50);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
         });
     });
 }
 
 // ==========================================================================
-// 8. Dynamic Dashboard Activity Simulator & Feed Logs
+// 7. Interactive Live Console Data Stream Simulator
 // ==========================================================================
 function initDashboardSim() {
-    const kpiSql = document.getElementById('kpi-sql');
-    const dataCleanPct = document.getElementById('data-clean-pct');
     const feedContainer = document.getElementById('live-feed-activity');
+    if (!feedContainer) return;
     
-    if (!kpiSql || !dataCleanPct || !feedContainer) return;
-    
-    let sqlVal = 150;
-    let cleanVal = 99.4;
-    
-    // Initial feed logs
     const initialLogs = [
-        "System initiated. ML environment loaded successfully.",
-        "ETL pipeline connected to target PostgreSQL server.",
-        "Retrieved customer dataset: size = 40,290 records.",
-        "Model monitor calibrated. MAE error rate standard."
+        "AI Engine initiated: Python 3.11 environment loaded.",
+        "RAG Pipeline: Document chunking & vector store connected.",
+        "Model Check: Linear SVM news classifier accuracy online.",
+        "n8n Workflow: Webhook listener active for automated tasks."
     ];
     
     initialLogs.forEach(log => {
         appendLogItem(feedContainer, log);
     });
     
-    // Loop updates
+    const logPool = [
+        "RAG Pipeline: Embedding query vector & retrieving top-k chunks.",
+        "n8n AI Automation: Triggered webhook event; executing LLM node.",
+        "RFM Customer Clusters: Recalculated Silhouette score matrix.",
+        "Credit Risk Model: Evaluated feature importances with XGBoost.",
+        "Streamlit Inference UI: Processed user input query successfully.",
+        "Groq API Chatbot: Received low-latency LLM completion token stream."
+    ];
+
     setInterval(() => {
-        // Query counter increment
-        if (Math.random() > 0.4) {
-            sqlVal += Math.floor(Math.random() * 3) + 1;
-            kpiSql.innerText = sqlVal + "+";
-            
-            // Log this action
-            const logs = [
-                `Optimized index on retail schema; query sped up.`,
-                `Executed exploratory grouping SQL query on transaction table.`,
-                `Refreshed analytical summary materialized views.`
-            ];
-            appendLogItem(feedContainer, logs[Math.floor(Math.random() * logs.length)]);
+        if (Math.random() > 0.45) {
+            const randomLog = logPool[Math.floor(Math.random() * logPool.length)];
+            appendLogItem(feedContainer, randomLog);
         }
-        
-        // Data Cleanliness slight fluctuations
-        if (Math.random() > 0.75) {
-            const dec = (Math.random() * 0.3).toFixed(2);
-            dataCleanPct.innerText = (99.6 - dec) + "%";
-            
-            appendLogItem(feedContainer, `Deduplicated rows: Null anomaly fixed (cleaned ${dec}%).`);
-        }
-        
-        // Random ML model monitoring log
-        if (Math.random() > 0.8) {
-            const acc = (94.2 + Math.random() * 0.8).toFixed(2);
-            appendLogItem(feedContainer, `Model inference check: accuracy stable at ${acc}%.`);
-        }
-    }, 4500);
+    }, 4000);
 }
 
 function appendLogItem(container, text) {
@@ -309,51 +276,24 @@ function appendLogItem(container, text) {
     
     container.prepend(feedItem);
     
-    // Cap log list items to conserve memory
     if (container.children.length > 5) {
         container.removeChild(container.lastChild);
     }
 }
 
 // ==========================================================================
-// 9. Project Accordions Expand/Collapse Descriptions
-// ==========================================================================
-function initProjectAccordions() {
-    const accordionBtns = document.querySelectorAll('.project-details-btn');
-    
-    accordionBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const parent = btn.closest('.project-info');
-            const expandable = parent.querySelector('.project-expandable');
-            const icon = btn.querySelector('i');
-            
-            expandable.classList.toggle('active');
-            
-            if (expandable.classList.contains('active')) {
-                expandable.style.maxHeight = expandable.scrollHeight + 'px';
-                btn.innerHTML = `Collapse Details <i class='bx bx-chevron-up'></i>`;
-            } else {
-                expandable.style.maxHeight = '0px';
-                btn.innerHTML = `Expand Details <i class='bx bx-chevron-down'></i>`;
-            }
-        });
-    });
-}
-
-// ==========================================================================
-// 10. Copy-to-Clipboard Email System
+// 8. Email Clipboard Handler
 // ==========================================================================
 function initEmailClipboard() {
     const copyTriggers = document.querySelectorAll('.email-copy-trigger');
-    const toast = document.getElementById('toast');
     
     copyTriggers.forEach(trigger => {
         trigger.addEventListener('click', (e) => {
             e.preventDefault();
-            const email = "chavaganinagendrababu@gmail.com";
+            const email = "chavaganinagababu@gmail.com";
             
             navigator.clipboard.writeText(email).then(() => {
-                showToast("Copied email coordinates to clipboard! 📋");
+                showToast("Copied email (chavaganinagababu@gmail.com) to clipboard! 📋");
             }).catch(err => {
                 console.error("Clipboard failed: ", err);
             });
@@ -370,11 +310,11 @@ function showToast(msg) {
     
     setTimeout(() => {
         toast.classList.remove('show');
-    }, 3000);
+    }, 3200);
 }
 
 // ==========================================================================
-// 11. Interactive Contact Form Interception
+// 9. Contact Form Interception
 // ==========================================================================
 function initContactForm() {
     const form = document.getElementById('portfolio-contact-form');
@@ -383,7 +323,6 @@ function initContactForm() {
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         
-        // Mock successful submission
         const name = form.querySelector('[name="name"]').value;
         const email = form.querySelector('[name="email"]').value;
         
@@ -398,7 +337,7 @@ function initContactForm() {
 }
 
 // ==========================================================================
-// 12. Smooth Back to Top Scroll Button
+// 10. Smooth Back to Top Scroll Button
 // ==========================================================================
 function initBackToTop() {
     const backBtn = document.getElementById('back-to-top');
