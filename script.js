@@ -1,5 +1,6 @@
 // ==========================================================================
 // Main Application Logic - CN_AI Portfolio Controller
+// Candidate: Chavagani Nagendrababu
 // Target Positioning: AI/ML Engineer Intern | Data Science Intern | AI Developer
 // ==========================================================================
 
@@ -235,10 +236,10 @@ function initDashboardSim() {
     if (!feedContainer) return;
     
     const initialLogs = [
-        "AI Engine initiated: Python 3.11 environment loaded.",
-        "RAG Pipeline: Document chunking & vector store connected.",
-        "Model Check: Linear SVM news classifier accuracy online.",
-        "n8n Workflow: Webhook listener active for automated tasks."
+        "AI Inference Engine: Python 3.11 environment online.",
+        "ClimateIQ Platform: Google Gemini AI & OpenWeatherMap APIs connected.",
+        "Credit Risk ML Pipeline: Random Forest GridSearchCV ~79% test accuracy.",
+        "DataTeach.ai Internship: Gen-AI prompt optimization pipeline verified."
     ];
     
     initialLogs.forEach(log => {
@@ -247,10 +248,10 @@ function initDashboardSim() {
     
     const logPool = [
         "RAG Pipeline: Embedding query vector & retrieving top-k chunks.",
-        "n8n AI Automation: Triggered webhook event; executing LLM node.",
-        "RFM Customer Clusters: Recalculated Silhouette score matrix.",
-        "Credit Risk Model: Evaluated feature importances with XGBoost.",
-        "Streamlit Inference UI: Processed user input query successfully.",
+        "ClimateIQ Platform: Processed real-time weather recommendation prompt.",
+        "Fake News Detector: Linear SVM confidence score evaluated.",
+        "Credit Risk Model: Evaluated feature importances & confusion matrix.",
+        "FastAPI Backend: Verified cached API response endpoints.",
         "Groq API Chatbot: Received low-latency LLM completion token stream."
     ];
 
@@ -290,10 +291,10 @@ function initEmailClipboard() {
     copyTriggers.forEach(trigger => {
         trigger.addEventListener('click', (e) => {
             e.preventDefault();
-            const email = "chavaganinagababu@gmail.com";
+            const email = "chavaganinagendrababu@gmail.com";
             
             navigator.clipboard.writeText(email).then(() => {
-                showToast("Copied email (chavaganinagababu@gmail.com) to clipboard! 📋");
+                showToast("Copied email (chavaganinagendrababu@gmail.com) to clipboard! 📋");
             }).catch(err => {
                 console.error("Clipboard failed: ", err);
             });
